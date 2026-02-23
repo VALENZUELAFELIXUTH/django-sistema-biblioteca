@@ -1,0 +1,126 @@
+{
+  "info": {
+    "_postman_id": "7069380f-3a08-43d3-969e-a39cefbd422e",
+    "name": "Biblioteca API - SOAP",
+    "description": "StartFragmentPruebas de servicio SOAPEndFragment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52443886",
+    "_collection_link": "https://go.postman.co/collection/52443886-7069380f-3a08-43d3-969e-a39cefbd422e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "SOAP - Listar libros",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\r\n               xmlns:bib=\"biblioteca.soap.services\">\r\n    <soap:Body>\r\n        <bib:listar_libros/>\r\n    </soap:Body>\r\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/soap/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "soap",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SOAP - Obtener libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\r\n               xmlns:bib=\"biblioteca.soap.services\">\r\n    <soap:Body>\r\n        <bib:obtener_libro>\r\n            <bib:libro_id>1</bib:libro_id>\r\n        </bib:obtener_libro>\r\n    </soap:Body>\r\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/soap/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "soap",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SOAP - Crear préstamo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\r\n               xmlns:bib=\"biblioteca.soap.services\">\r\n    <soap:Body>\r\n        <bib:crear_prestamo>\r\n            <bib:libro_id>2</bib:libro_id>\r\n            <bib:usuario_id>1</bib:usuario_id>\r\n            <bib:dias_prestamo>14</bib:dias_prestamo>\r\n        </bib:crear_prestamo>\r\n    </soap:Body>\r\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/soap/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "soap",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
